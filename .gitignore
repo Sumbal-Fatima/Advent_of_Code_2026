@@ -1,0 +1,6 @@
+# Advent of Code asks that puzzle inputs and puzzle text are not published.
+inputs/
+*.input
+puzzle*.md
+__pycache__/
+.env
