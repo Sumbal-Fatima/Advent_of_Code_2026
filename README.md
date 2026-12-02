@@ -4,6 +4,8 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), in Python
 
 | Day | Title | Part 1 | Part 2 |
 |-----|-------|--------|--------|
+| 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [✓](day01/solution.py) | |
+| 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [✓](day02/solution.py) | |
 
 ## Running
 
