@@ -19,10 +19,21 @@ def part1(ids: list[int]) -> int:
     return result
 
 
-EXAMPLE = "57 57 55 57 76 78 57 45 43 78 43 76 43 78 57 45 57 76 43 43 76"
+def part2(ids: list[int]) -> int:
+    """Multiply together the three IDs that appear least often."""
+    least = sorted(Counter(ids).items(), key=lambda kv: kv[1])[:3]
+    result = 1
+    for value, _count in least:
+        result *= value
+    return result
+
+
+EXAMPLE ="57 57 55 57 76 78 57 45 43 78 43 76 43 78 57 45 57 76 43 43 76"
 
 if __name__ == "__main__":
     assert part1(parse(EXAMPLE)) == 186276
+    assert part2(parse(EXAMPLE)) == 193050
 
     ids = parse(get_input(1))
     print("Part 1:", part1(ids))
+    print("Part 2:", part2(ids))

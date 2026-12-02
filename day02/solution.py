@@ -21,11 +21,34 @@ def part1(program: str) -> int:
     return total
 
 
+def part2(program: str) -> int:
+    """Rearrange the program greedily: at every step use the remaining color
+    that moves the robot the furthest."""
+    remaining = {c: program.count(c) for c in COLORS}
+    pos = 0
+    total = 0
+    for _ in range(len(program)):
+        # Distance 6 is the current color, 5 the color just behind it, etc.
+        for dist in range(6, 0, -1):
+            target = (pos + dist) % 6
+            if remaining[COLORS[target]]:
+                break
+        remaining[COLORS[target]] -= 1
+        total += dist
+        pos = target
+    return total
+
+
 if __name__ == "__main__":
     assert part1("obbvb") == 16
     assert part1("roygbv") == 11
     assert part1("vbgyor") == 30
     assert part1("vvvvvv") == 35
+    assert part2("rybryb") == 32
+    assert part2("vrvbvg") == 33
+    assert part2("groovyyoyo") == 55
+    assert part2("roygbvroygbvroygbv") == 103
 
     program = get_input(2).strip()
     print("Part 1:", part1(program))
+    print("Part 2:", part2(program))
