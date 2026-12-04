@@ -7,6 +7,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), in Python
 | 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [✓](day01/solution.py) | [✓](day01/solution.py) |
 | 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [✓](day02/solution.py) | [✓](day02/solution.py) |
 | 3 | [Foggy Forest](https://adventofcode.com/2026/day/3) | [✓](day03/solution.py) | [✓](day03/solution.py) |
+| 4 | [Perilous Pier](https://adventofcode.com/2026/day/4) | [✓](day04/solution.py) | |
 
 ## Running
 
