@@ -41,6 +41,21 @@ def part1(buttons: list[str]) -> int:
     return sum(reachable(buttons, 3))
 
 
+def part2(buttons: list[str]) -> int:
+    """Sum of every value reachable with any number of presses, on a screen
+    that shows at most four digits (a press that would exceed it does nothing)."""
+    seen = {0}
+    stack = [0]
+    while stack:
+        value = stack.pop()
+        for button in buttons:
+            new = press(value, button)
+            if new <= 9999 and new not in seen:
+                seen.add(new)
+                stack.append(new)
+    return sum(seen)
+
+
 if __name__ == "__main__":
     assert press(0, "3") == 3 and press(3, "3") == 33
     assert press(0, "*11") == 0 and press(123, "*11") == 1353
@@ -55,6 +70,8 @@ if __name__ == "__main__":
         729, 819, 891, 999,
     ]
     assert part1(example) == 4268
+    assert part2(example) == 35332647
 
     buttons = parse(get_input(5))
     print("Part 1:", part1(buttons))
+    print("Part 2:", part2(buttons))
