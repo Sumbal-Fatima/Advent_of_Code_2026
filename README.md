@@ -9,6 +9,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), in Python
 | 3 | [Foggy Forest](https://adventofcode.com/2026/day/3) | [✓](day03/solution.py) | [✓](day03/solution.py) |
 | 4 | [Perilous Pier](https://adventofcode.com/2026/day/4) | [✓](day04/solution.py) | [✓](day04/solution.py) |
 | 5 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [✓](day05/solution.py) | [✓](day05/solution.py) |
+| 6 | [Obscured Airfield](https://adventofcode.com/2026/day/6) | [✓](day06/solution.py) | |
 
 ## Running
 
