@@ -2,6 +2,7 @@
 import pathlib
 import re
 import sys
+from math import isqrt
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from aoc import get_input
@@ -38,6 +39,33 @@ def part1(text: str) -> str:
     return "".join(chars[start - 1:start - 1 + length])
 
 
+def char_at(seed: str, i: int) -> str:
+    """Letter at 0-based index i of the (conceptually infinite) extended string,
+    without building it.
+
+    After step n the length is L(n) = len(seed) + n(n+1)/2. Step n appended
+    the letters at indexes n-1 .. 2n-2 in reverse, so the j-th letter of that
+    block (j = 0..n-1) is a copy of index 2n-2-j. That index is always much
+    smaller than i, so we follow the copies back until we land in the seed."""
+    base = len(seed)
+    while i >= base:
+        k = i - base  # we need the step n with (n-1)n/2 <= k < n(n+1)/2
+        n = (isqrt(8 * k + 1) + 1) // 2
+        while (n - 1) * n // 2 > k:
+            n -= 1
+        while n * (n + 1) // 2 <= k:
+            n += 1
+        j = k - (n - 1) * n // 2
+        i = 2 * n - 2 - j
+    return seed[i]
+
+
+def part2(text: str, shift: int = 100_000_000_000_000) -> str:
+    seed, start, length = parse(text)
+    first = start - 1 + shift
+    return "".join(char_at(seed, first + k) for k in range(length))
+
+
 if __name__ == "__main__":
     assert extend("abcde", 1) == "abcdea"
     assert extend("abcde", 2) == "abcdeacb"
@@ -51,6 +79,13 @@ if __name__ == "__main__":
     assert extend("abcde", 10) == "abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccd"
     assert extend("abcde", 11) == "abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeacc"
     assert part1(EXAMPLE) == "dceacbed"
+    # char_at must match the real string letter by letter.
+    long = extend("abcde", 200)
+    assert all(char_at("abcde", i) == ch for i, ch in enumerate(long))
+    assert part2(EXAMPLE, shift=0) == "dceacbed"
+    assert part2(EXAMPLE) == "edebcaac"
 
     text = get_input(8)
     print("Part 1:", part1(text))
+    assert part2(text, shift=0) == part1(text)
+    print("Part 2:", part2(text))
