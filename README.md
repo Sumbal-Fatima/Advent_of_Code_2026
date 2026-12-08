@@ -10,7 +10,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), in Python
 | 4 | [Perilous Pier](https://adventofcode.com/2026/day/4) | [✓](day04/solution.py) | [✓](day04/solution.py) |
 | 5 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [✓](day05/solution.py) | [✓](day05/solution.py) |
 | 6 | [Obscured Airfield](https://adventofcode.com/2026/day/6) | [✓](day06/solution.py) | [✓](day06/solution.py) |
-| 7 | [Lava Flows](https://adventofcode.com/2026/day/7) | [✓](day07/solution.py) | |
+| 7 | [Lava Flows](https://adventofcode.com/2026/day/7) | [✓](day07/solution.py) | [✓](day07/solution.py) |
 
 ## Running
 
