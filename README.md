@@ -12,7 +12,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), in Python
 | 6 | [Obscured Airfield](https://adventofcode.com/2026/day/6) | [✓](day06/solution.py) | [✓](day06/solution.py) |
 | 7 | [Lava Flows](https://adventofcode.com/2026/day/7) | [✓](day07/solution.py) | [✓](day07/solution.py) |
 | 8 | [Word Pass](https://adventofcode.com/2026/day/8) | [✓](day08/solution.py) | [✓](day08/solution.py) |
-| 9 | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | [✓](day09/solution.py) |  |
+| 9 | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | [✓](day09/solution.py) | [✓](day09/solution.py) |
 
 ## Running
 
