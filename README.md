@@ -14,6 +14,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), in Python
 | 8 | [Word Pass](https://adventofcode.com/2026/day/8) | [✓](day08/solution.py) | [✓](day08/solution.py) |
 | 9 | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | [✓](day09/solution.py) | [✓](day09/solution.py) |
 | 10 | [Icy Expanse](https://adventofcode.com/2026/day/10) | [✓](day10/solution.py) | [✓](day10/solution.py) |
+| 11 | [Sprawling Warehouse](https://adventofcode.com/2026/day/11) | [✓](day11/solution.py) | |
 
 ## Running
 
