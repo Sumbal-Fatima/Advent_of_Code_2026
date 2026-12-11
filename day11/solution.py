@@ -44,6 +44,75 @@ def part1(text: str) -> int:
     return run(parse(text), 2026)
 
 
+def holds(op, limit, acc: int) -> bool:
+    """Whether the instruction's condition lets it run for this accumulator."""
+    return op is None or (acc < limit if op == "<" else acc > limit)
+
+
+def preimage(program, target: int) -> list[int]:
+    """Every starting accumulator that ends at `target`.
+
+    Walk the program backwards. For a value v after an instruction there are
+    at most two values it could have come from: v itself (if the condition
+    was false at v, so nothing ran) and the value u the instruction turns
+    into v (if the condition was true at u). Each instruction is a bijection
+    when it runs, so u is unique.
+    """
+    values = {target}
+    for kind, value, op, limit in reversed(program):
+        prev = set()
+        for v in values:
+            if op is not None and not holds(op, limit, v):
+                prev.add(v)
+            u = v - value if kind == "+" else value - v
+            if holds(op, limit, u):
+                prev.add(u)
+        values = prev
+    return sorted(values)
+
+
+def count_preimage(program, target: int) -> int:
+    """How many starting accumulators end at `target`, without listing them.
+
+    The program is piecewise x -> x + c or x -> c - x, so it is one-to-one on
+    each piece. Run the whole number line forward as intervals: each interval
+    stands for one piece of starting values, and its image is the interval
+    itself. Pieces that land on the same interval are merged with a count, so
+    the number of intervals stays small even when the pieces number in the
+    trillions. The answer is the total count of intervals containing target.
+    """
+    inf = float("inf")
+    state = {(-inf, inf): 1}
+    for kind, value, op, limit in program:
+        nxt: dict[tuple, int] = {}
+
+        def add(lo, hi, n):
+            if lo <= hi:
+                nxt[(lo, hi)] = nxt.get((lo, hi), 0) + n
+
+        for (lo, hi), n in state.items():
+            if op == "<":
+                ran, kept = (lo, min(hi, limit - 1)), (max(lo, limit), hi)
+            elif op == ">":
+                ran, kept = (max(lo, limit + 1), hi), (lo, min(hi, limit))
+            else:
+                ran, kept = (lo, hi), (1, 0)
+            add(*kept, n)
+            a, b = ran
+            if a <= b:
+                if kind == "+":
+                    add(a + value, b + value, n)
+                else:
+                    add(value - b, value - a, n)
+        state = nxt
+    return sum(n for (lo, hi), n in state.items() if lo <= target <= hi)
+
+
+def part2(text: str) -> int:
+    """How many location IDs produce item number 2026."""
+    return count_preimage(parse(text), 2026)
+
+
 EXAMPLE = """\
 acc = acc + 48 if acc < 460
 acc = 1538 - acc
@@ -64,6 +133,14 @@ if __name__ == "__main__":
     assert run(parse("acc = acc + 10 if acc < 100"), 90) == 100
     assert run(parse("acc = acc + 10 if acc < 100"), 100) == 100
     assert part1(EXAMPLE) == 3545
+    assert preimage(parse(EXAMPLE), 2026) == [
+        412, 415, 416, 421, 422, 423, 424, 429, 430, 433, 438, 441, 442, 447,
+        448, 449, 450, 455, 456, 459, 460, 463, 464, 469, 470, 471, 472, 477,
+        478, 481, 486, 489, 490, 495, 496, 497, 498, 503, 504, 507,
+    ]
+    assert part2(EXAMPLE) == 40
+    assert len(preimage(parse(EXAMPLE), 1234)) == count_preimage(parse(EXAMPLE), 1234)
 
     text = get_input(11)
     print("Part 1:", part1(text))
+    print("Part 2:", part2(text))
